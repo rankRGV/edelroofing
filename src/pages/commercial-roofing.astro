@@ -35,6 +35,8 @@ import starbucks from '../assets/projects/recent/edel-starbucks-mcallen-commerci
 import commercial from '../assets/commercial-roofing/commercial-roofing.jpeg';
 import repair from '../assets/commercial-roofing/commercial-roofing-repair.jpeg';
 import { site } from '../data/site';
+import JobShowcase from '../components/JobShowcase.astro';
+import { commercialJobs } from '../data/jobs';
 
 // 2026-10-21: Dustin (commercial) asked for the commercial certs instead of
 // the residential ones; list matches his certification sheet.
@@ -173,6 +175,8 @@ const certs = [
     cta: { label: 'Contact Us', href: '/contact-us' },
   }}
 >
+  <JobShowcase eyebrow="Our work" title="Recent commercial roofs" jobs={commercialJobs.en} />
+
   <section class="certs">
     <div class="wrap">
       <h2>Commercial license and certifications</h2>

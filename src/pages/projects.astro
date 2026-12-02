@@ -9,11 +9,16 @@
 // - 2026-10-20 copy pass: meta description drops "exceptional",
 //   "innovative solutions" and "Elevate your space"; hero lead added;
 //   closing band rewritten (dropped "journey" and "dreams").
+// - 2026-12-02: real job write ups on top (JobShowcase + src/data/jobs.ts):
+//   a house roof replacement start to finish and 3 commercial jobs, from
+//   Edel's own photos. The old gallery stays below.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ProjectGallery from '../components/ProjectGallery.astro';
+import JobShowcase from '../components/JobShowcase.astro';
+import { commercialJobs, replacementJob } from '../data/jobs';
 import { breadcrumbSchema } from '../data/schema';
 import hero from '../assets/inner/edel-roofing-banner.webp';
 
@@ -96,6 +101,9 @@ const crumbs = [
     bg={hero}
   />
   <TrustStrip />
+
+  <JobShowcase eyebrow="Recent jobs" title="From the inspection to the new roof" jobs={[replacementJob.en]} />
+  <JobShowcase eyebrow="Commercial" title="Recent commercial roofs" intro='More on our <a href="/commercial-roofing">commercial roofing</a> page.' jobs={commercialJobs.en} />
 
   <ProjectGallery photos={order} />
 

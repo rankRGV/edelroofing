@@ -31,6 +31,8 @@ import starbucks from '../../assets/projects/recent/edel-starbucks-mcallen-comme
 import commercial from '../../assets/commercial-roofing/commercial-roofing.jpeg';
 import repair from '../../assets/commercial-roofing/commercial-roofing-repair.jpeg';
 import { site } from '../../data/site';
+import JobShowcase from '../../components/JobShowcase.astro';
+import { commercialJobs } from '../../data/jobs';
 
 // 2026-10-21: mismas certificaciones comerciales que /commercial-roofing
 // (hoja de certificaciones de Dustin).
@@ -168,6 +170,8 @@ const certs = [
     cta: { label: 'Contáctenos', href: '/es-mx/contact-us' },
   }}
 >
+  <JobShowcase lang="es" eyebrow="Nuestro trabajo" title="Techos comerciales recientes" jobs={commercialJobs.es} />
+
   <section class="certs">
     <div class="wrap">
       <h2>Licencia y certificaciones comerciales</h2>
