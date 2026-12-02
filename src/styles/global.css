@@ -11,6 +11,9 @@
   --bg-warm: #faf8f7;
   --line: #ececec;
   --white: #ffffff;
+  /* Light text tints for maroon and photo backgrounds. */
+  --on-dark-soft: #f6eaeb;
+  --on-dark-accent: #f2c4c8;
 
   --font-head: 'Crimson Text', Georgia, 'Times New Roman', serif;
   --font-body: 'Montserrat Variable', Montserrat, system-ui, sans-serif;

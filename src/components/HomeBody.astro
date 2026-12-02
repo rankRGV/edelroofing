@@ -116,7 +116,6 @@ const badges = [
       {c.services.items.map((s, i) => (
         <article class="service">
           <Image src={serviceImgs[i]} alt={s.alt} widths={[400, 640, 800]} sizes="(max-width: 900px) 100vw, 380px" class="rounded" />
-          <p class="eyebrow">{s.eyebrow}</p>
           <h3>{s.title}</h3>
           <p>{s.body}</p>
           <a class="btn" href={s.href}>{s.button}</a>
@@ -128,7 +127,6 @@ const badges = [
   {/* Reviews */}
   <section class="section soft" id="reviews">
     <div class="wrap center">
-      <p class="eyebrow">{c.reviews.eyebrow}</p>
       <h2>{c.reviews.title}</h2>
       <p class="lead">{c.reviews.lead}</p>
     </div>
@@ -143,7 +141,6 @@ const badges = [
   {/* Why Edel: three promises, then credentials and badges. */}
   <section class="section">
     <div class="wrap center">
-      <p class="eyebrow">{c.why.eyebrow}</p>
       <h2>{c.why.title}</h2>
       <p class="lead">{c.why.lead}</p>
     </div>
@@ -174,7 +171,6 @@ const badges = [
   {/* What happens next */}
   <section class="section photo-band acc" style={truckBg}>
     <div class="wrap center">
-      <p class="eyebrow">{c.steps.eyebrow}</p>
       <h2 class="acc-h">{c.steps.title}</h2>
       <div class="acc-body">
       <ol class="steps">
@@ -209,7 +205,6 @@ const badges = [
   <section class="section warm">
     <div class="wrap split">
       <div>
-        <p class="eyebrow">{c.areas.eyebrow}</p>
         <h2>{c.areas.title}</h2>
         <p>{c.areas.lead}</p>
         <ul class="areas">
@@ -247,7 +242,6 @@ const badges = [
   <section class="section">
     <div class="wrap faq-wrap">
       <div class="center">
-        <p class="eyebrow">{c.faq.eyebrow}</p>
         <h2>{c.faq.title}</h2>
       </div>
       <div class="faqs">
@@ -339,7 +333,7 @@ const badges = [
   }
   .assure { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 10px; }
   .assure li { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; }
-  .assure :global(svg) { width: 22px; height: 22px; flex: none; color: #f2c4c8; }
+  .assure :global(svg) { width: 22px; height: 22px; flex: none; color: var(--on-dark-accent); }
   .hero-text { font-size: 17px; max-width: 46ch; color: rgba(255, 255, 255, 0.9); margin: 0; }
 
   .hero-side { position: relative; display: grid; justify-items: center; }
@@ -360,7 +354,7 @@ const badges = [
     margin: 0 0 12px;
     padding: 6px 14px;
     border-radius: 999px;
-    background: #f6eaeb;
+    background: var(--on-dark-soft);
     color: var(--maroon);
     font-size: 13px;
     font-weight: 700;
@@ -443,8 +437,8 @@ const badges = [
     z-index: -1;
   }
   .photo-band h2, .photo-band h3 { color: var(--white); }
-  .photo-band .eyebrow { color: #f2c4c8; }
-  .photo-band .eyebrow::before { background: #f2c4c8; }
+  .photo-band .eyebrow { color: var(--on-dark-accent); }
+  .photo-band .eyebrow::before { background: var(--on-dark-accent); }
   .steps {
     list-style: none;
     padding: 0;
@@ -462,7 +456,7 @@ const badges = [
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    border: 2px solid #f2c4c8;
+    border: 2px solid var(--on-dark-accent);
     font-family: var(--font-head);
     font-size: 22px;
     font-weight: 700;
@@ -477,7 +471,7 @@ const badges = [
     background: rgba(0, 0, 0, 0.18);
   }
   .finance h3 { font-size: 28px; text-transform: uppercase; margin: 0 0 8px; }
-  .finance p { margin: 0 0 18px; }
+  .finance p { max-width: 62ch; margin: 0 auto 18px; }
   .promise { font-family: var(--font-head); font-size: 20px; font-weight: 600; letter-spacing: 0.02em; margin: 0 0 14px; }
   .credentials { max-width: 70ch; margin-top: 36px; font-weight: 600; color: var(--ink); }
   .cta-note { margin: 4px 0 0; font-weight: 600; text-align: center; }
@@ -507,7 +501,7 @@ const badges = [
   }
   /* Only Edinburg, McAllen and Mission have pages: those cards get the
      maroon edge and an arrow so the plain ones don't read as broken links. */
-  a.area { border-left: 3px solid var(--maroon); color: var(--maroon); }
+  a.area { border-color: var(--maroon); color: var(--maroon); }
   a.area:hover { border-color: var(--maroon); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); }
   span.area { background: transparent; border-style: dashed; font-weight: 500; color: var(--muted); }
   .area-name { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
@@ -535,7 +529,7 @@ const badges = [
   .cta-actions .btn { gap: 8px; }
   .cta-actions :global(svg) { width: 18px; height: 18px; }
   .btn--white { background: var(--white); border-color: var(--white); color: var(--maroon); }
-  .btn--white:hover { background: #f6eaeb; border-color: #f6eaeb; color: var(--maroon); }
+  .btn--white:hover { background: var(--on-dark-soft); border-color: var(--on-dark-soft); color: var(--maroon); }
 
   /* FAQ */
   .faq-wrap { max-width: 900px; }
@@ -545,7 +539,6 @@ const badges = [
   details {
     background: var(--white);
     border: 1px solid var(--line);
-    border-left: 3px solid var(--maroon);
     border-radius: var(--radius);
   }
   summary {

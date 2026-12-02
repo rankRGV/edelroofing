@@ -30,7 +30,6 @@ const t =
         ))}
       </ol>
     </nav>
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1>{title}</h1>
     {lead && <p class="lead">{lead}</p>}
     <div class="actions">
@@ -64,8 +63,8 @@ const t =
   .crumbs li + li::before { content: '/'; margin-right: 6px; color: rgba(255, 255, 255, 0.45); }
   .crumbs a { text-decoration: none; }
   .crumbs a:hover { text-decoration: underline; color: var(--white); }
-  .eyebrow { color: #f2c4c8; }
-  .eyebrow::before { background: #f2c4c8; }
+  .eyebrow { color: var(--on-dark-accent); }
+  .eyebrow::before { background: var(--on-dark-accent); }
   h1 {
     color: var(--white);
     font-size: clamp(36px, 4.6vw, 58px);
@@ -79,7 +78,7 @@ const t =
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 18px; }
   .actions .btn { gap: 8px; min-height: 52px; }
   .actions .btn:first-child { background: var(--white); border-color: var(--white); color: var(--maroon); }
-  .actions .btn:first-child:hover { background: #f6eaeb; border-color: #f6eaeb; }
+  .actions .btn:first-child:hover { background: var(--on-dark-soft); border-color: var(--on-dark-soft); }
   .actions :global(svg) { width: 18px; height: 18px; }
   .rating { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--white); text-decoration: none; }
   .rating:hover span:last-child { text-decoration: underline; }

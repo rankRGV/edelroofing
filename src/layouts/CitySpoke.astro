@@ -151,7 +151,6 @@ const moreTitle = es ? `Más páginas de techos en ${cityName}` : `More Roofing 
     padding: 26px 24px;
     background: var(--white);
     border: 1px solid var(--line);
-    border-top: 3px solid var(--maroon);
     border-radius: var(--radius);
     text-decoration: none;
     color: inherit;
@@ -177,7 +176,7 @@ const moreTitle = es ? `Más páginas de techos en ${cityName}` : `More Roofing 
   .proof :global(.nw) { white-space: nowrap; }
 
   .faqs { display: grid; gap: 12px; margin-top: 24px; }
-  details { background: var(--white); border: 1px solid var(--line); border-left: 3px solid var(--maroon); border-radius: var(--radius); }
+  details { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
   summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 20px; cursor: pointer; font-weight: 600; color: var(--ink-strong); list-style: none; }
   summary::-webkit-details-marker { display: none; }
   summary :global(svg) { width: 18px; height: 18px; color: var(--maroon); flex: none; transition: transform 0.15s ease; }
@@ -198,7 +197,7 @@ const moreTitle = es ? `Más páginas de techos en ${cityName}` : `More Roofing 
   @media (max-width: 760px) {
     .section { padding-block: 40px; }
     .compact .cards { gap: 10px; margin-top: 18px; }
-    .compact .card { padding: 14px 16px; border-top-width: 1px; border-left: 3px solid var(--maroon); }
+    .compact .card { padding: 14px 16px; }
     .compact .card h3 { font-size: 20px; margin-bottom: 4px; }
     .compact .card p { font-size: 14px; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
     .compact .more { padding-top: 8px; }

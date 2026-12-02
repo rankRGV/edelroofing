@@ -121,7 +121,7 @@ const { Content } = await render(post);
   .crumbs a:hover { text-decoration: underline; color: var(--white); }
   h1 { color: var(--white); font-size: clamp(32px, 4.4vw, 52px); font-weight: 600; line-height: 1.1; margin-bottom: 14px; }
   .byline { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.8); }
-  .twin { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 14px; font-weight: 600; color: #f2c4c8; }
+  .twin { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--on-dark-accent); }
   .twin :global(svg) { width: 16px; height: 16px; }
 
   .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; padding-block: 48px 72px; align-items: start; }
@@ -136,12 +136,12 @@ const { Content } = await render(post);
   .prose :global(li) { margin-bottom: 0.6em; }
   .prose :global(a) { color: var(--maroon); font-weight: 600; }
   .prose :global(strong) { color: var(--ink-strong); }
-  .prose :global(details) { background: var(--white); border: 1px solid var(--line); border-left: 3px solid var(--maroon); border-radius: var(--radius); margin-bottom: 12px; }
+  .prose :global(details) { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 12px; }
   .prose :global(summary) { padding: 16px 18px; cursor: pointer; font-weight: 600; color: var(--ink-strong); }
   .prose :global(details p) { padding: 0 18px 16px; margin: 0; }
 
   .side { position: sticky; top: 100px; }
-  .box { padding: 24px; background: var(--bg-soft); border: 1px solid var(--line); border-top: 3px solid var(--maroon); border-radius: var(--radius); }
+  .box { padding: 24px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); }
   .box-title { font-family: var(--font-head); font-size: 26px; color: var(--maroon); line-height: 1.15; margin-bottom: 8px; }
   .box p { font-size: 14px; }
   .box .btn { display: flex; width: 100%; gap: 8px; margin-top: 10px; padding-inline: 12px; }

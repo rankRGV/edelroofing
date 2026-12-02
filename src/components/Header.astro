@@ -141,7 +141,8 @@ const isActive = (href: string) => (href === home ? path === home : path === hre
     left: -16px;
     min-width: 220px;
     background: var(--white);
-    border-top: 3px solid var(--maroon);
+    border: 1px solid var(--line);
+    border-top: 0;
     border-radius: 0 0 var(--radius) var(--radius);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
     opacity: 0;
@@ -224,7 +225,7 @@ const isActive = (href: string) => (href === home ? path === home : path === hre
       right: 0;
       top: 100%;
       background: var(--white);
-      border-top: 3px solid var(--maroon);
+      border-top: 1px solid var(--line);
       box-shadow: 0 16px 30px rgba(0, 0, 0, 0.15);
       padding: 8px 16px 20px;
       max-height: calc(100vh - 72px);

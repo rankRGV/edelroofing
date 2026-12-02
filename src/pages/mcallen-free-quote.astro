@@ -37,7 +37,6 @@ const proof = [
   <section class="lp">
     <div class="wrap grid">
       <div class="copy">
-        <p class="eyebrow">Rio Grande Valley</p>
         <h1>Free Roof Quote in the Rio Grande Valley</h1>
         <p class="lead">
           Licensed, insured, and the only CertainTeed ShingleMaster PRO in the Rio Grande Valley. Written estimate, no
@@ -83,12 +82,12 @@ const proof = [
   .card { grid-area: card; }
   .proof { grid-area: proof; align-self: start; }
   .grid > * { min-width: 0; }
-  .eyebrow { color: #f2c4c8; }
-  .eyebrow::before { background: #f2c4c8; }
+  .eyebrow { color: var(--on-dark-accent); }
+  .eyebrow::before { background: var(--on-dark-accent); }
   h1 { color: var(--white); font-size: clamp(36px, 4.6vw, 56px); font-weight: 600; text-transform: uppercase; line-height: 1.08; }
   .lead { font-size: 17px; color: rgba(255, 255, 255, 0.92); max-width: 52ch; }
   .call { gap: 10px; min-height: 60px; font-size: 18px; background: var(--white); border-color: var(--white); color: var(--maroon); margin-top: 8px; }
-  .call:hover { background: #f6eaeb; border-color: #f6eaeb; }
+  .call:hover { background: var(--on-dark-soft); border-color: var(--on-dark-soft); }
   .call :global(svg) { width: 20px; height: 20px; }
   .note { font-size: 14px; margin-top: 10px; color: rgba(255, 255, 255, 0.85); }
   .proof { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
