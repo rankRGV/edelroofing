@@ -13,6 +13,11 @@
 //   "We've got you covered") and "Hagamos realidad sus sueños" rewritten
 //   plainly in usted; H1/title now carry "Valle del Río Grande"; meta
 //   description rewritten.
+// 2026-12-02 trim (Eddie): dropped interiors/kitchens/baths/patio (remodeling
+// is not advertised, Edel 11/9), photos with the EDEL logo stamped on them
+// (clash with the new design), the "AFTER" overlay photo, the new build
+// framing photo, truck photos, a duplicate bank photo and a 3D render. Alt
+// text still from live; a proper alt pass is pending.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import TrustStrip from '../../components/TrustStrip.astro';
@@ -26,15 +31,9 @@ import hero from '../../assets/inner/edel-roofing-banner.webp';
 const order: [string, string][] = [
   ['housing.webp', 'Housing'],
   ['commercial-building.webp', 'Commercial Building'],
-  ['new-bathroom.webp', 'New Bathroom'],
-  ['renovated-bathroom.webp', 'Renovated Bathroom'],
-  ['backyard.jpeg', 'Backyard'],
-  ['modern-kitchen.webp', 'Modern Kitchen'],
   ['edel-roofing-project.jpg', ''],
   ['edel-roofing-project-2.jpg', ''],
   ['edel-roofing-project-3.jpg', ''],
-  ['edel-truck.webp', ''],
-  ['roofing-construction.jpeg', ''],
   ['modern-house.jpeg', ''],
   ['roof-repair.jpeg', ''],
   ['new-roof.webp', ''],
@@ -48,31 +47,10 @@ const order: [string, string][] = [
   ['blue-roof-house.jpg', ''],
   ['huge-brick-house.jpg', 'Huge Brick House'],
   ['huge-white-house-with-blue-roof-950c6530.jpg', 'Hugw White House With Blue Roof'],
-  ['brick-house-with-blue-roof.jpg', ''],
-  ['brown-house.jpg', ''],
   ['big-brick-house.webp', ''],
-  ['yellow-mansion-blue-roof.jpg', ''],
-  ['blue-roof-brick-house.jpg', ''],
-  ['white-house.jpg', ''],
   ['wing-daddy-sauce-house.jpg', ''],
-  ['brown-roof-house.jpg', ''],
-  ['mansion-roof-design.jpg', ''],
-  ['brown-roof-big-house.jpg', ''],
-  ['kitchen-with-island-design.jpg', ''],
   ['huge-house-roof-design.jpeg', ''],
-  ['interior-design.jpg', ''],
-  ['black-roof-design.jpg', ''],
-  ['interior-house-design-4e3e3198.jpg', ''],
-  ['living-room-design.jpg', ''],
-  ['house-interior-design.jpg', ''],
-  ['indoor-design.jpg', ''],
-  ['kitchen-island-interior-design-888efe9d.jpg', ''],
-  ['blue-roof-house-design.jpeg', ''],
-  ['edel-roofing-pick-up-truck.jpeg', ''],
   ['sample-roof-design.jpeg', ''],
-  ['bathroom-design.jpg', ''],
-  ['shower-area-bathroom.jpg', ''],
-  ['roof-design-brown.jpeg', ''],
   ['work-in-progress-roof-repair.jpeg', ''],
   ['house-with-swimming-pool.jpg', ''],
   ['huge-white-house-with-blue-roof-e7aae6e5.jpg', ''],

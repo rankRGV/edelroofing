@@ -1,0 +1,90 @@
+---
+// Small review pop up, bottom left (2026-12-02). Edel asked for "pop up
+// widgets for our reviews like we currently have": the live Duda site runs
+// NiceJob's social proof pop up (an Elfsight widget is also embedded but
+// returns WIDGET_NOT_FOUND). This is our own version built from the same
+// real Google reviews as GoogleReviews.astro (src/data/reviews.json), so no
+// third party script. One review at a time, starts after 8s, each stays 8s,
+// 15s apart, stops after one pass or when closed (remembered for the visit).
+import data from '../data/reviews.json';
+
+interface Props { lang?: 'en' | 'es' }
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+const cut = (s: string) => (s.length > 120 ? s.slice(0, s.lastIndexOf(' ', 117)) + '...' : s);
+const items = data.reviews
+  .filter((r) => r.rating === 5)
+  .map((r) => ({ name: r.name, text: cut(r.text), url: r.url }));
+const t = es
+  ? { label: 'Reseña de Google', close: 'Cerrar reseña', read: 'Ver en Google', stars: '5 de 5 estrellas' }
+  : { label: 'Google review', close: 'Close review', read: 'Read on Google', stars: '5 out of 5 stars' };
+---
+<aside class="rpop" aria-live="polite" aria-label={t.label} hidden data-items={JSON.stringify(items)}>
+  <button class="x" type="button" aria-label={t.close}>&times;</button>
+  <p class="top"><span class="stars" role="img" aria-label={t.stars}>★★★★★</span> <span>{t.label}</span></p>
+  <p class="text"></p>
+  <p class="who"><strong class="name"></strong> <a class="read" rel="noopener" target="_blank">{t.read}</a></p>
+</aside>
+
+<script>
+  const box = document.querySelector<HTMLElement>('.rpop');
+  if (box) {
+    const items: { name: string; text: string; url: string }[] = JSON.parse(box.dataset.items || '[]');
+    let closed = false;
+    try { closed = sessionStorage.getItem('rpop-closed') === '1'; } catch {}
+    let i = 0;
+    let timer = 0;
+    const hide = () => box.classList.remove('on');
+    const show = () => {
+      if (closed || i >= items.length) return;
+      const r = items[i++];
+      box.querySelector('.text')!.textContent = '"' + r.text + '"';
+      box.querySelector('.name')!.textContent = r.name;
+      box.querySelector<HTMLAnchorElement>('.read')!.href = r.url;
+      box.hidden = false;
+      requestAnimationFrame(() => box.classList.add('on'));
+      timer = window.setTimeout(() => { hide(); timer = window.setTimeout(show, 15000); }, 8000);
+    };
+    box.querySelector('.x')!.addEventListener('click', () => {
+      closed = true;
+      hide();
+      clearTimeout(timer);
+      try { sessionStorage.setItem('rpop-closed', '1'); } catch {}
+    });
+    if (!closed && items.length) timer = window.setTimeout(show, 8000);
+  }
+</script>
+
+<style>
+  .rpop {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 60;
+    width: min(320px, calc(100vw - 32px));
+    padding: 14px 36px 14px 16px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--maroon);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+  }
+  .rpop.on { opacity: 1; transform: none; pointer-events: auto; }
+  .top { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .stars { color: #f5a623; letter-spacing: 1px; font-size: 14px; }
+  .text { margin: 0 0 8px; }
+  .who { margin: 0; display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+  .read { color: var(--maroon); font-weight: 600; }
+  .x { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border: 0; background: transparent; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; }
+  @media (max-width: 1024px) {
+    .rpop { left: 12px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rpop { transition: none; transform: none; } }
+</style>

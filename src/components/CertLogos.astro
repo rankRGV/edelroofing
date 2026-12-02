@@ -1,0 +1,55 @@
+---
+// Sitewide strip of Edel's memberships and certifications, above the footer
+// (2026-12-02, Edel: "We have more certifications than those").
+// Logos are the ones on the live Duda homepage. BBB accreditation checked on
+// bbb.org 12/2 (bbbMember true). The live CertainTeed logo says "SELECT
+// ShingleMaster", which is the old (now Canada only) tier, so it is a text
+// tile for ShingleMaster PRO until Edel sends the current PRO badge (see the
+// 2026-10-22 decision). Readers' Choice 2018/2019 left off: the award is for
+// "Favorite Remodeling" and remodeling is not advertised (Edel, 11/9).
+// The commercial certs (Versico, Polyglass, KARNAK, Duro-Last, GAF) stay as
+// text on /commercial-roofing until Edel sends logos.
+import { Image } from 'astro:assets';
+import bbb from '../assets/certs/bbb.webp';
+import nrca from '../assets/certs/nrca.webp';
+import rcat from '../assets/certs/rcat.webp';
+import oc from '../assets/certs/owens-corning-preferred-contractor.webp';
+
+interface Props { lang?: 'en' | 'es' }
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+const logos = [
+  { src: bbb, alt: es ? 'Negocio acreditado por el BBB' : 'BBB Accredited Business', h: 88 },
+  { src: nrca, alt: es ? 'Miembro de la National Roofing Contractors Association' : 'National Roofing Contractors Association member', h: 88 },
+  { src: rcat, alt: es ? 'Contratista con licencia de la Roofing Contractors Association of Texas' : 'Licensed by the Roofing Contractors Association of Texas', h: 88 },
+  { src: oc, alt: es ? 'Contratista preferido de Owens Corning' : 'Owens Corning Preferred Contractor', h: 48 },
+];
+---
+<section class="certlogos" aria-label={es ? 'Certificaciones y membresías' : 'Certifications and memberships'}>
+  <div class="wrap">
+    <p class="label">{es ? 'Certificaciones y membresías' : 'Certified and accredited'}</p>
+    <ul>
+      {logos.map((l) => (
+        <li><Image src={l.src} alt={l.alt} height={l.h * 2} style={`height:${l.h}px;width:auto`} /></li>
+      ))}
+      <li class="tile"><strong>CertainTeed</strong>ShingleMaster PRO</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .certlogos { background: var(--white); border-top: 1px solid var(--line); padding-block: 36px; }
+  .label { text-align: center; margin: 0 0 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 14px; color: var(--maroon); }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px 44px; }
+  li { display: flex; align-items: center; }
+  .tile { flex-direction: column; justify-content: center; height: 88px; padding: 0 18px; border: 2px solid var(--ink); border-radius: var(--radius); font-size: 14px; font-weight: 700; color: var(--ink); text-align: center; line-height: 1.3; }
+  .tile strong { font-size: 18px; }
+  @media (max-width: 600px) {
+    .certlogos { padding-block: 28px; }
+    ul { gap: 20px 28px; }
+    li :global(img) { height: 60px !important; }
+    li:nth-child(4) :global(img) { height: 34px !important; }
+    .tile { height: 60px; font-size: 12px; }
+    .tile strong { font-size: 15px; }
+  }
+</style>
