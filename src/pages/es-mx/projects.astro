@@ -18,6 +18,10 @@
 // (clash with the new design), the "AFTER" overlay photo, the new build
 // framing photo, truck photos, a duplicate bank photo and a 3D render. Alt
 // text still from live; a proper alt pass is pending.
+// 2026-12-02 alt text pass: every photo described from what it shows
+// (no cities, no keyword stuffing); ES alts now in Spanish. Two duplicate
+// shots removed (new-remodeled-home = modern-house, huge-white-house e7aae6e5
+// = 950c6530).
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import TrustStrip from '../../components/TrustStrip.astro';
@@ -29,31 +33,29 @@ import { breadcrumbSchema } from '../../data/schema';
 import hero from '../../assets/inner/edel-roofing-banner.webp';
 
 const order: [string, string][] = [
-  ['housing.webp', 'Housing'],
-  ['commercial-building.webp', 'Commercial Building'],
-  ['edel-roofing-project.jpg', ''],
-  ['edel-roofing-project-2.jpg', ''],
-  ['edel-roofing-project-3.jpg', ''],
-  ['modern-house.jpeg', ''],
-  ['roof-repair.jpeg', ''],
-  ['new-roof.webp', ''],
-  ['roofing-installation.webp', ''],
-  ['roofing-service.webp', ''],
-  ['house-roof.webp', ''],
-  ['modern-home.webp', ''],
-  ['roof-repair.webp', ''],
-  ['new-remodeled-home.webp', ''],
-  ['house-with-two-cars.jpg', ''],
-  ['blue-roof-house.jpg', ''],
-  ['huge-brick-house.jpg', 'Huge Brick House'],
-  ['huge-white-house-with-blue-roof-950c6530.jpg', 'Hugw White House With Blue Roof'],
-  ['big-brick-house.webp', ''],
-  ['wing-daddy-sauce-house.jpg', ''],
-  ['huge-house-roof-design.jpeg', ''],
-  ['sample-roof-design.jpeg', ''],
-  ['work-in-progress-roof-repair.jpeg', ''],
-  ['house-with-swimming-pool.jpg', ''],
-  ['huge-white-house-with-blue-roof-e7aae6e5.jpg', ''],
+  ['housing.webp', 'Techos de tejas en un complejo de apartamentos de dos pisos'],
+  ['commercial-building.webp', 'Casa nueva de ladrillo y piedra con techo de tejas café'],
+  ['edel-roofing-project.jpg', 'Techo de tejas grises en una casa de ladrillo'],
+  ['edel-roofing-project-2.jpg', 'Techo de teja con partes dañadas y una lona azul, visto desde arriba'],
+  ['edel-roofing-project-3.jpg', 'Casa de piedra de dos pisos con techo de tejas oscuras'],
+  ['modern-house.jpeg', 'Casa de estuco de un piso con techo de tejas grises y palmeras'],
+  ['roof-repair.jpeg', 'Tejas viejas color naranja saliendo de una casa de ladrillo, con la membrana a la vista'],
+  ['new-roof.webp', 'Techo de metal en una casa de ladrillo con patio techado'],
+  ['roofing-installation.webp', 'Membrana blanca instalándose en un techo comercial plano'],
+  ['roofing-service.webp', 'Tejas grises en un techo inclinado junto a una casa blanca de dos pisos'],
+  ['house-roof.webp', 'Vista de cerca de tejas oscuras en la orilla de un techo'],
+  ['modern-home.webp', 'Casa de piedra y estuco con techo de tejas color arena y garaje doble'],
+  ['roof-repair.webp', 'Casa de dos pisos con secciones del techo de tejas en reparación'],
+  ['house-with-two-cars.jpg', 'Vista aérea de un techo de tejas color arena en una casa de ladrillo con dos carros en la entrada'],
+  ['blue-roof-house.jpg', 'Casa de ladrillo con techo de tejas gris azulado y molduras rojas'],
+  ['huge-brick-house.jpg', 'Vista aérea de cerca de un techo de tejas oscuras en una casa de ladrillo'],
+  ['huge-white-house-with-blue-roof-950c6530.jpg', 'Vista aérea de una casa blanca grande con techo de tejas gris azulado'],
+  ['big-brick-house.webp', 'Casa de piedra de dos pisos con techo de tejas café'],
+  ['wing-daddy-sauce-house.jpg', "Techo de metal en un restaurante Wing Daddy's"],
+  ['huge-house-roof-design.jpeg', 'Techo de tejas grises en una casa, visto desde arriba'],
+  ['sample-roof-design.jpeg', 'Vista de cerca de tejas arquitectónicas grises y ventilas del techo'],
+  ['work-in-progress-roof-repair.jpeg', 'Equipo trabajando en un techo plano blanco'],
+  ['house-with-swimming-pool.jpg', 'Vista aérea de una casa de ladrillo con techo de tejas café y alberca en el patio'],
 ];
 const crumbs = [
   { label: 'Inicio', href: '/es-mx' },

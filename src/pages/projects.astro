@@ -17,6 +17,10 @@
 // (clash with the new design), the "AFTER" overlay photo, the new build
 // framing photo, truck photos, a duplicate bank photo and a 3D render. Alt
 // text still from live; a proper alt pass is pending.
+// 2026-12-02 alt text pass: every photo described from what it shows
+// (no cities, no keyword stuffing); ES alts now in Spanish. Two duplicate
+// shots removed (new-remodeled-home = modern-house, huge-white-house e7aae6e5
+// = 950c6530).
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import TrustStrip from '../components/TrustStrip.astro';
@@ -28,36 +32,34 @@ import { breadcrumbSchema } from '../data/schema';
 import hero from '../assets/inner/edel-roofing-banner.webp';
 
 const order: [string, string][] = [
-  ['texas_regional_6.webp', 'Texas Regional bank roofing'],
-  ['texas_regional_4.webp', 'texas regional bank roofing aerial'],
-  ['texas_regional_5.webp', 'finished texas regional bank'],
-  ['texas_regional_3.webp', 'Texas Regional Bank 3'],
-  ['texas_regional_2.webp', 'Texas Regional Bank 4'],
-  ['housing.webp', 'Roof Repairs'],
-  ['commercial-building.webp', 'Commercial Building'],
-  ['edel-roofing-project.jpg', 'Residential Roofing'],
-  ['edel-roofing-project-2.jpg', 'Commercial Roofing'],
-  ['edel-roofing-project-3.jpg', 'Home Roofing Solutions'],
-  ['modern-house.jpeg', 'Home'],
-  ['roof-repair.jpeg', 'Roof Repairs'],
-  ['new-roof.webp', 'Commercial Roof Repairs'],
-  ['roofing-installation.webp', 'Roof Repairs'],
-  ['roofing-service.webp', 'Emergency Roofing'],
-  ['house-roof.webp', 'Roof Installation Companies'],
-  ['modern-home.webp', 'Home Remodeling'],
-  ['roof-repair.webp', 'Home Construction'],
-  ['new-remodeled-home.webp', 'House'],
-  ['house-with-two-cars.jpg', 'Roof Repairs Contractors'],
-  ['blue-roof-house.jpg', 'Home Remodeling Professionals'],
-  ['huge-brick-house.jpg', 'Huge Brick House'],
-  ['huge-white-house-with-blue-roof-950c6530.jpg', 'Huge White House With Blue Roof'],
-  ['big-brick-house.webp', 'Expert Roof Repairs'],
-  ['wing-daddy-sauce-house.jpg', 'Newly Constructed Home'],
-  ['huge-house-roof-design.jpeg', 'Grey Roof'],
-  ['sample-roof-design.jpeg', 'Grey Roof'],
-  ['work-in-progress-roof-repair.jpeg', 'Residential Construction Company Near Me'],
-  ['house-with-swimming-pool.jpg', 'Home With Swimming Pool'],
-  ['huge-white-house-with-blue-roof-e7aae6e5.jpg', 'New House'],
+  ['texas_regional_6.webp', 'Metal roof on a Texas Regional Bank branch, seen from the air'],
+  ['texas_regional_4.webp', 'Metal roof panels on the Texas Regional Bank branch'],
+  ['texas_regional_5.webp', 'Metal roof over the drive through lanes at the Texas Regional Bank branch'],
+  ['texas_regional_3.webp', 'Aerial view of the whole metal roof on the Texas Regional Bank branch'],
+  ['texas_regional_2.webp', 'Texas Regional Bank branch metal roof from above the street side'],
+  ['housing.webp', 'Shingle roofs on a two story apartment complex'],
+  ['commercial-building.webp', 'New brick and stone home with a brown shingle roof'],
+  ['edel-roofing-project.jpg', 'Gray shingle roof on a brick home'],
+  ['edel-roofing-project-2.jpg', 'Tile roof with damaged sections and a blue tarp, seen from above'],
+  ['edel-roofing-project-3.jpg', 'Two story stone home with a dark shingle roof'],
+  ['modern-house.jpeg', 'Single story stucco home with a gray shingle roof and palm trees'],
+  ['roof-repair.jpeg', 'Old orange shingles coming off a brick home, with underlayment showing'],
+  ['new-roof.webp', 'Metal roof on a brick home with a covered back patio'],
+  ['roofing-installation.webp', 'White membrane going down on a flat commercial roof'],
+  ['roofing-service.webp', 'Gray shingles on a steep roof next to a white two story house'],
+  ['house-roof.webp', 'Close view of dark shingles along a roof edge'],
+  ['modern-home.webp', 'Stone and stucco home with a tan shingle roof and two car garage'],
+  ['roof-repair.webp', 'Two story home with shingle roof sections being repaired'],
+  ['house-with-two-cars.jpg', 'Aerial view of a tan shingle roof on a brick home with two cars in the driveway'],
+  ['blue-roof-house.jpg', 'Brick home with a blue gray shingle roof and red trim'],
+  ['huge-brick-house.jpg', 'Close aerial view of a dark shingle roof on a brick home'],
+  ['huge-white-house-with-blue-roof-950c6530.jpg', 'Aerial view of a large white home with a blue gray shingle roof'],
+  ['big-brick-house.webp', 'Two story stone home with a brown shingle roof'],
+  ['wing-daddy-sauce-house.jpg', "Metal roof on a Wing Daddy's restaurant"],
+  ['huge-house-roof-design.jpeg', 'Gray shingle roof on a home, seen from above'],
+  ['sample-roof-design.jpeg', 'Close view of gray architectural shingles and roof vents'],
+  ['work-in-progress-roof-repair.jpeg', 'Crew working on a white flat roof'],
+  ['house-with-swimming-pool.jpg', 'Aerial view of a brick home with a brown shingle roof and a backyard pool'],
 ];
 const crumbs = [
   { label: 'Home', href: '/' },

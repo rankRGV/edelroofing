@@ -48,7 +48,11 @@ h1, h2, h3, h4, h5 {
   line-height: 1.15;
   margin: 0 0 0.5em;
   color: var(--maroon);
+  text-wrap: balance;
 }
+
+/* No single word stranded on the last line (impeccable audit 12/2). */
+p, li, blockquote, figcaption { text-wrap: pretty; }
 
 p { margin: 0 0 1em; }
 
