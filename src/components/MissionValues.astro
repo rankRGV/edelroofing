@@ -1,6 +1,7 @@
 ---
 // Vision, Mission and Core Values for /about-us and /es-mx/about-us.
-// Wording is Edel's own, from Kassie's 2026-10-22 design (one PNG). Kept as
+// Wording is Edel's own, from Kassie's 2026-10-22 design (one PNG); vision
+// updated 2026-12-03 to match Edel's own vision image word for word. Kept as
 // sent, even where it uses words we'd normally avoid ("fostering",
 // "exceptional"): it is the client's statement (Eddie, 2026-10-22).
 // Built as real text, not the PNG, so Google and screen readers can read it
@@ -11,8 +12,8 @@
 // shingle roof already on the site (no stock silhouettes).
 import { getImage } from 'astro:assets';
 import roofImg from '../assets/inner/house-roof.webp';
+import { coreValues, type CoreValue } from '../data/values';
 
-interface Value { word: string; text: string }
 interface Props {
   lang?: 'en' | 'es';
 }
@@ -28,15 +29,10 @@ const copy = {
     mission: 'Mission',
     values: 'Values',
     visionText:
-      'To transform every customer into a <b>valued friend</b> and <b>member</b> of the EDEL family. We aim to create <b>remarkable experiences</b> that inspire loyalty and referrals, fostering <b>lasting relationships</b> built on trust and <b>exceptional service</b>.',
+      'To transform every customer into a <b>valued friend</b> and <b>member</b> of the EDEL family. We aim to create <b>remarkable experiences</b> that inspire loyalty and referrals, fostering <b>lasting relationships</b> built on <b>trust</b> and <b>exceptional service</b> throughout every interaction with our dedicated EDEL team.',
     missionText:
       'To instill <b>confidence</b> and <b>peace of mind</b> in every customer by delivering <b>exceptional quality</b>, <b>craftsmanship</b>, and <b>professionalism</b>. We strive to be the <b>trusted roofing partner</b> that you can rely on, providing services with <b>integrity</b> and <b>expertise</b>.',
-    valuesList: [
-      { word: 'Educate', text: 'the customer' },
-      { word: 'Do', text: 'the right thing' },
-      { word: 'Elevate', text: 'the customer experience' },
-      { word: 'Leave', text: 'a lasting impression for continued relationships &amp; friendships' },
-    ] as Value[],
+    valuesList: coreValues.en as CoreValue[],
   },
   // Spanish: faithful translation of the same text. The E-D-E-L words stay in
   // English because they spell the company name; the line under each one is
@@ -49,15 +45,10 @@ const copy = {
     mission: 'Misión',
     values: 'Valores',
     visionText:
-      'Convertir a cada cliente en un <b>amigo valioso</b> y <b>miembro</b> de la familia EDEL. Buscamos crear <b>experiencias memorables</b> que inspiren lealtad y recomendaciones, fomentando <b>relaciones duraderas</b> basadas en la confianza y un <b>servicio excepcional</b>.',
+      'Convertir a cada cliente en un <b>amigo valioso</b> y <b>miembro</b> de la familia EDEL. Buscamos crear <b>experiencias memorables</b> que inspiren lealtad y recomendaciones, fomentando <b>relaciones duraderas</b> basadas en la <b>confianza</b> y un <b>servicio excepcional</b> en cada trato con nuestro equipo dedicado de EDEL.',
     missionText:
       'Dar <b>confianza</b> y <b>tranquilidad</b> a cada cliente con <b>calidad excepcional</b>, <b>buena mano de obra</b> y <b>profesionalismo</b>. Queremos ser el <b>socio de techos de confianza</b> con el que usted puede contar, con servicios hechos con <b>integridad</b> y <b>experiencia</b>.',
-    valuesList: [
-      { word: 'Educate', text: 'Educar al cliente' },
-      { word: 'Do', text: 'Hacer lo correcto' },
-      { word: 'Elevate', text: 'Mejorar la experiencia del cliente' },
-      { word: 'Leave', text: 'Dejar una impresión duradera para seguir con relaciones y amistades' },
-    ] as Value[],
+    valuesList: coreValues.es as CoreValue[],
   },
 }[lang];
 ---
