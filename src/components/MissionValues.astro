@@ -221,7 +221,10 @@ const copy = {
   }
   @media (max-width: 600px) {
     .mv { padding-block: 56px; }
-    .panel { padding: 36px 22px 140px; }
+    /* Phone pass 2026-12-10: shorter roof art so three panels take less scrolling. */
+    .panel { padding: 32px 22px 84px; }
+    .panel::before { height: 90px; }
+    .panel::after { height: 36px; }
     .statement { font-size: 17px; }
   }
 </style>

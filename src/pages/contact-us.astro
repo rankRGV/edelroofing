@@ -51,18 +51,9 @@ const crumbs = [
     </div>
   </section>
 
-  <section class="section soft" id="estimate">
-    <div class="wrap">
-      <h2 class="center">Instant roof estimate</h2>
-      <p class="center est-note">Enter your address and pick out your roof on the satellite map. Once you add your name, phone and email, you'll see an estimated price. Your final price comes in writing after we do a free inspection.</p>
-      <div class="roofle">
-        <script is:inline async src="https://app.roofle.com/roof-quote-pro-embedded-widget.js?id=EDm90hQNG9UzNzk4GqU84"></script>
-        <div id="roof-quote-pro-embedded"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="message">
+  {/* Phone pass 2026-12-10: the message form comes before the tall Roofle
+      map, so someone who came to get in touch reaches it on the next screen. */}
+  <section class="section soft" id="message">
     <div class="wrap narrow">
       <h2 class="center">Send us a message</h2>
       <p class="center est-note">Tell us what you need and we'll call you back. Is it urgent? Call <a href={site.phoneHref}>{site.phone}</a>, we answer 24/7.</p>
@@ -81,7 +72,18 @@ const crumbs = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="estimate">
+    <div class="wrap">
+      <h2 class="center">Instant roof estimate</h2>
+      <p class="center est-note">Enter your address and pick out your roof on the satellite map. Once you add your name, phone and email, you'll see an estimated price. Your final price comes in writing after we do a free inspection.</p>
+      <div class="roofle">
+        <script is:inline async src="https://app.roofle.com/roof-quote-pro-embedded-widget.js?id=EDm90hQNG9UzNzk4GqU84"></script>
+        <div id="roof-quote-pro-embedded"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
     <div class="wrap">
       <h2 class="center">Our office in Edinburg</h2>
       <div class="map">

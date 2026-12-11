@@ -20,6 +20,7 @@ import GoogleReviews from './GoogleReviews.astro';
 import { site, addressLine, quoteFallback, mapEmbed } from '../data/site';
 import { forms } from '../data/forms';
 import { coreValues } from '../data/values';
+import { commercialJobs, replacementJob } from '../data/jobs';
 
 
 import heroRoof from '../assets/home/hero-roof.jpeg';
@@ -30,6 +31,12 @@ import repairs from '../assets/home/repairs.jpg';
 import storm from '../assets/storm-damage/edel-roofing-storm-damage-2.jpg';
 // Stand-in until Kassie sends a real gutter photo (asked 2026-10-21).
 import gutters from '../assets/projects/house-roof.webp';
+// Recent jobs row (phone pass 2026-12-10): one photo per real job from
+// src/data/jobs.ts, linking to that job on /projects.
+import jobHouse from '../assets/projects/jobs/replacement-after-1.jpg';
+import jobTrb from '../assets/projects/jobs/trb-mcallen-roof-1.jpg';
+import jobStarbucks from '../assets/projects/jobs/starbucks-mcallen-roof-2.jpg';
+import jobDowntown from '../assets/projects/jobs/downtown-building-roof-1.jpg';
 import ctaBg from '../assets/home/cta-background.webp';
 // 2026-11-09: current ShingleMaster PRO badge from Edel (was the old SELECT one).
 import certainteed from '../assets/badges/certainteed-shinglemaster-pro.webp';
@@ -64,6 +71,15 @@ const areas: { name: string; href?: string; home?: boolean }[] = [
 // Badges with a visible text label, so they read on a phone. The Google
 // "5 Star" badge is left off: the live Google average is 4.8.
 const es = c.lang === 'es';
+const projectsPath = es ? '/es-mx/projects' : '/projects';
+const rj = replacementJob[c.lang];
+const cj = commercialJobs[c.lang];
+const recentJobs = [
+  { src: jobHouse, title: es ? 'Cambio de techo en una casa de ladrillo' : 'Roof replacement on a brick home', alt: rj.steps[2].photos[0].alt, href: `${projectsPath}#jobs-home` },
+  { src: jobTrb, title: cj[0].title, alt: cj[0].photos[0].alt, href: `${projectsPath}#jobs-commercial` },
+  { src: jobStarbucks, title: cj[1].title, alt: cj[1].photos[1].alt, href: `${projectsPath}#jobs-commercial` },
+  { src: jobDowntown, title: cj[2].title, alt: cj[2].photos[0].alt, href: `${projectsPath}#jobs-commercial` },
+];
 const badges = [
   { src: certainteed, label: 'CertainTeed ShingleMaster PRO' },
   { src: owensCorning, label: es ? 'Contratista Preferido de Owens Corning' : 'Owens Corning Preferred Contractor' },
@@ -100,7 +116,7 @@ const badges = [
           <p>{c.quote.body}</p>
           <a class="btn btn--big" href={c.quote.schedule.href}>{c.quote.schedule.label}</a>
           <a class="btn btn--ghost btn--big" href={quoteFallback(c.lang)} data-roofle-open>{c.quote.button}</a>
-          <a class="btn btn--ghost btn--big" href={site.phoneHref}><Icon name="phone" />{es ? `Llame al ${site.phone}` : `Call ${site.phone}`}</a>
+          <a class="btn btn--ghost btn--big card-call" href={site.phoneHref}><Icon name="phone" />{es ? `Llame al ${site.phone}` : `Call ${site.phone}`}</a>
           <p class="hablamos">{c.quote.note}</p>
         </div>
       </div>
@@ -136,6 +152,28 @@ const badges = [
     </div>
     <div class="wrap center actions">
       <a class="btn" href={site.googleMaps} rel="noopener" target="_blank">{c.reviews.link}</a>
+    </div>
+  </section>
+
+  {/* Recent jobs: real Edel jobs, so a visitor sees the work without
+      leaving the home page (phone pass 2026-12-10). Swipe row on phones. */}
+  <section class="section recent-jobs" aria-labelledby="jobs-title">
+    <div class="wrap center">
+      <h2 id="jobs-title">{es ? 'Trabajos recientes' : 'Recent jobs'}</h2>
+      <p class="lead">{es ? 'Fotos que nuestro equipo tomó en trabajos de Edel.' : 'Photos our crew took on Edel jobs.'}</p>
+    </div>
+    <ul class="wrap job-row">
+      {recentJobs.map((j) => (
+        <li>
+          <a href={j.href}>
+            <Image src={j.src} alt={j.alt} widths={[320, 480, 640]} sizes="(max-width: 760px) 76vw, 300px" />
+            <span>{j.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="wrap center actions">
+      <a class="btn btn--ghost" href={projectsPath}>{es ? 'Ver todos los proyectos' : 'See all projects'}</a>
     </div>
   </section>
 
@@ -396,6 +434,14 @@ const badges = [
   .final { margin: 12px 0 0; font-size: 14px; text-align: center; color: var(--ink); }
   .hablamos { margin: 6px 0 0; text-align: center; font-size: 14px; font-weight: 600; color: var(--muted); }
 
+  /* Recent jobs */
+  .recent-jobs { padding-bottom: 0; }
+  .job-row { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-block: 32px 0; }
+  .job-row a { display: flex; flex-direction: column; gap: 10px; height: 100%; text-decoration: none; color: var(--ink-strong); font-weight: 600; line-height: 1.35; }
+  .job-row :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+  .job-row a:hover span { text-decoration: underline; }
+  .recent-jobs .actions { margin-top: 28px; }
+
   /* Services: three cards */
   .services {
     display: flex;
@@ -645,6 +691,15 @@ const badges = [
     .quote-card { max-width: none; }
   }
   @media (max-width: 600px) {
+    /* Phone pass 2026-12-10: the estimate card comes right after the three
+       reassurances and the longer intro moves under it, so Schedule a Free
+       Inspection sits higher on the first screen. The card's own call
+       button goes: the header and the bottom bar both call. */
+    .hero-copy { display: contents; }
+    .hero-grid { gap: 0; }
+    .hero-side { order: 1; margin-top: 4px; }
+    .hero-text { order: 2; margin-top: 18px; }
+    .card-call { display: none; }
     /* Keep the quote button on the first phone screen. */
     .hero .promise { font-size: 16px; margin-bottom: 10px; }
     .hero { padding-block: 18px 32px; }
@@ -686,6 +741,19 @@ const badges = [
   /* Phones, mobile pass 2026-11-14 (measured: services were 3,074px tall,
      3.6 screens). Same words and links, less scrolling. */
   @media (max-width: 760px) {
+    /* Recent jobs swipe sideways, a peek of the next card shows. */
+    .job-row {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 12px;
+      margin-top: 20px;
+      padding-bottom: 6px;
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+    }
+    .job-row li { flex: 0 0 76%; scroll-snap-align: start; }
+    .recent-jobs .actions { margin-top: 20px; }
     /* Services: compact rows, small photo, two lines of text. */
     .services { gap: 12px; }
     .service {

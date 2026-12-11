@@ -18,6 +18,10 @@ import oc from '../assets/certs/owens-corning-preferred-contractor.webp';
 interface Props { lang?: 'en' | 'es' }
 const { lang = 'en' } = Astro.props;
 const es = lang === 'es';
+// Phone pass 2026-12-10: the home page already shows these badges with labels
+// in "Why Edel", so this strip hides there on phones (desktop unchanged).
+const homePath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+const onHome = ['', '/index', '/es-mx', '/es-mx/index'].includes(homePath);
 const logos = [
   { src: bbb, alt: es ? 'Negocio acreditado por el BBB' : 'BBB Accredited Business', h: 88 },
   { src: nrca, alt: es ? 'Miembro de la National Roofing Contractors Association' : 'National Roofing Contractors Association member', h: 88 },
@@ -25,7 +29,7 @@ const logos = [
   { src: oc, alt: es ? 'Contratista preferido de Owens Corning' : 'Owens Corning Preferred Contractor', h: 48 },
 ];
 ---
-<section class="certlogos" aria-label={es ? 'Certificaciones y membresías' : 'Certifications and memberships'}>
+<section class:list={['certlogos', { 'home-dup': onHome }]} aria-label={es ? 'Certificaciones y membresías' : 'Certifications and memberships'}>
   <div class="wrap">
     <p class="label">{es ? 'Certificaciones y membresías' : 'Certified and accredited'}</p>
     <ul>
@@ -44,6 +48,7 @@ const logos = [
   li { display: flex; align-items: center; }
   .tile { flex-direction: column; justify-content: center; height: 88px; padding: 0 18px; border: 2px solid var(--ink); border-radius: var(--radius); font-size: 14px; font-weight: 700; color: var(--ink); text-align: center; line-height: 1.3; }
   .tile strong { font-size: 18px; }
+  @media (max-width: 760px) { .home-dup { display: none; } }
   @media (max-width: 600px) {
     .certlogos { padding-block: 28px; }
     ul { gap: 20px 28px; }

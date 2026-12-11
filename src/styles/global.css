@@ -137,3 +137,18 @@ a[href^="tel:"] { white-space: nowrap; }
 @media (max-width: 600px) {
   #quick-quote-button-wrapper { display: none !important; }
 }
+
+/* Touch screens (phone pass 2026-12-10): links inside body text get a 44px
+   tall hit area without moving the layout. */
+@media (pointer: coarse) {
+  main p a, main li > p a, .touch-pad { position: relative; }
+  main p a::before, main li > p a::before, .touch-pad::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+}
